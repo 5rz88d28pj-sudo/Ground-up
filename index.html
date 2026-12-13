@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17251f">
+<meta name="description" content="A lightweight construction career and life simulator prototype.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Ground Up | Construction Life</title>
+<style>
+:root{--bg:#f2f4f0;--panel:#fff;--ink:#17251f;--muted:#718078;--line:#e3e9e3;--green:#315c45;--lime:#d8edb5;--amber:#e7a83e;--red:#b94a42;--shadow:0 8px 24px rgba(20,40,28,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}.app{max-width:1050px;margin:auto;min-height:100vh;padding-bottom:88px}
+header{background:var(--ink);color:#fff;padding:18px 18px 16px;position:sticky;top:0;z-index:5}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;letter-spacing:.08em;font-size:13px;color:#d8edb5}.brand span{color:#fff}
+.daytag{font-size:12px;color:#dce6df;background:#ffffff16;padding:7px 10px;border-radius:20px}
+h1{font-size:25px;line-height:1.15;margin:13px 0 4px}header p{margin:0;color:#c2cec5;font-size:13px}
+main{padding:16px}.screen{display:none}.screen.active{display:block}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:8px 0 13px;gap:10px}.sectionhead h2{font-size:20px;margin:0}.sub{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow);margin-bottom:11px}
+.metric{min-height:100px}.metric .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}.metric .value{font-size:24px;font-weight:800;margin-top:7px}.metric .foot{font-size:11px;color:var(--muted);margin-top:2px}
+.hero{background:linear-gradient(135deg,#284a38,#17251f);color:#fff;border:0;padding:19px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff20;border-radius:50%;right:-35px;top:-45px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff06}.hero h2{font-size:22px;margin:0 0 6px}.hero p{color:#d1ddd3;font-size:13px;max-width:75%;margin:0}.hero .money{font-size:30px;font-weight:850;margin-top:17px}
+.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:750;background:var(--green);color:#fff}.btn.secondary{background:#edf2ec;color:var(--ink)}.btn.warn{background:#fff0dc;color:#805318}.btn.danger{background:#fbe9e7;color:#943b35}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.small{padding:8px 11px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));}
+.navinner{display:grid;grid-template-columns:repeat(5,1fr);width:min(760px,100%);gap:3px}.nav button{border:0;background:transparent;color:#77837b;border-radius:12px;padding:7px 2px;font-size:10px;font-weight:700}.nav button b{display:block;font-size:19px;margin-bottom:3px}.nav button.active{background:#edf3e9;color:var(--green)}
+.job{display:flex;justify-content:space-between;gap:12px;align-items:start}.job h3{font-size:15px;margin:0 0 5px}.job p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}.pill{display:inline-block;border-radius:20px;padding:5px 8px;background:#edf3e9;color:var(--green);font-size:10px;font-weight:800;white-space:nowrap}.pill.gold{background:#fff3db;color:#865b16}.pill.red{background:#fbe9e7;color:#943b35}
+.bar{height:8px;background:#edf0ec;border-radius:9px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:#82a66e;border-radius:9px}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.rowline:last-child{border:0}.muted{color:var(--muted)}.positive{color:#32714a;font-weight:750}.negative{color:#b94a42;font-weight:750}
+.choice{display:block;width:100%;text-align:left;background:#f7f9f6;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;color:var(--ink)}.choice strong{display:block;font-size:13px}.choice small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}.choice.selected{border:2px solid var(--green);background:#f0f6ed}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;background:#fff;color:var(--ink);margin:5px 0 10px}
+.notice{background:#fff7e8;border:1px solid #f1dfb9;border-radius:12px;padding:12px;font-size:12px;color:#75541d;line-height:1.5}
+.empty{text-align:center;padding:25px 15px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#98a39b;font-size:10px;padding:12px}
+@media(min-width:700px){main{padding:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:25px}.nav{position:sticky;bottom:0}.app{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="topline"><div class="brand">GROUND <span>UP</span></div><div class="daytag" id="daytag">MON · WEEK 1</div></div><h1 id="greeting">Build a business. Build a life.</h1><p id="headerline">Every big company starts with one small job.</p></header>
+<main>
+<section class="screen active" id="home">
+ <div class="card hero"><h2>Your first day on your own</h2><p>You've got your tools, a van and a few local enquiries. Make good decisions and build from the ground up.</p><div class="money" id="heroCash">£2,500</div><div class="sub" style="color:#d1ddd3">Available business cash</div></div>
+ <div class="grid">
+  <div class="card metric"><div class="label">Reputation</div><div class="value" id="repVal">10</div><div class="foot">Local standing</div></div>
+  <div class="card metric"><div class="label">Experience</div><div class="value" id="xpVal">0 XP</div><div class="foot">Trade experience</div></div>
+  <div class="card metric"><div class="label">Jobs completed</div><div class="value" id="jobsVal">0</div><div class="foot">Your track record</div></div>
+  <div class="card metric"><div class="label">Personal cash</div><div class="value" id="personalVal">£500</div><div class="foot">Separate from business</div></div>
+ </div>
+ <div class="sectionhead"><h2>Today's priorities</h2><span class="sub" id="dateLabel">Monday, Week 1</span></div>
+ <div class="card" id="todayCard"></div>
+ <div class="sectionhead"><h2>Quick actions</h2></div>
+ <div class="grid two">
+  <button class="btn" onclick="show('jobs')">Find a job</button>
+  <button class="btn secondary" onclick="show('diary')">Open diary</button>
+ </div>
+</section>
+<section class="screen" id="diary">
+ <div class="sectionhead"><h2>Your diary</h2><span class="sub">A working week</span></div>
+ <div class="card" id="weekDiary"></div>
+ <div class="notice">Time only moves when you choose to finish the day. You can review jobs and make plans without the clock racing ahead.</div>
+ <div class="actions"><button class="btn" onclick="nextDay()">Finish day &amp; continue</button></div>
+</section>
+<section class="screen" id="jobs">
+ <div class="sectionhead"><h2>Available work</h2><span class="sub">Local enquiries</span></div>
+ <div id="jobList"></div>
+ <div class="sectionhead"><h2>Current work</h2></div><div id="activeJobs"></div>
+</section>
+<section class="screen" id="business">
+ <div class="sectionhead"><h2>Your business</h2><span class="sub">One person. One van. Big plans.</span></div>
+ <div class="card"><div class="rowline"><span>Business type</span><strong id="bizType">Self-employed handyman</strong></div><div class="rowline"><span>Reputation</span><strong id="bizRep">10 / 100</strong></div><div class="rowline"><span>Experience</span><strong id="bizXP">0 XP</strong></div><div class="rowline"><span>Completed jobs</span><strong id="bizJobs">0</strong></div><div class="rowline"><span>Next milestone</span><strong id="milestone">Reach 25 reputation</strong></div><div class="bar"><span id="repBar" style="width:10%"></span></div></div>
+ <div class="card"><h3 style="margin:0 0 5px">Grow your business</h3><p class="muted" style="font-size:12px;line-height:1.5">As your reputation and cash improve, you'll unlock the option to take on larger work and bring in help. Hiring and expansion will arrive in a later prototype update.</p><span class="pill gold">Coming in a future build</span></div>
+</section>
+<section class="screen" id="finances">
+ <div class="sectionhead"><h2>Finances</h2><span class="sub">Keep the business healthy</span></div>
+ <div class="grid two"><div class="card metric"><div class="label">Business cash</div><div class="value" id="finCash">£2,500</div></div><div class="card metric"><div class="label">Personal cash</div><div class="value" id="finPersonal">£500</div></div></div>
+ <div class="card"><h3 style="margin:0 0 8px">Recent transactions</h3><div id="transactions"></div></div>
+ <div class="card"><h3 style="margin:0 0 5px">Owner's draw</h3><p class="muted" style="font-size:12px">Move money from the business into your personal account. It reduces the cash available for tools and materials.</p><label class="sub">Amount (£)</label><input id="drawAmount" type="number" min="1" max="10000" value="100"><button class="btn" onclick="ownerDraw()">Transfer to personal</button></div>
+</section>
+<section class="screen" id="life">
+ <div class="sectionhead"><h2>Your life</h2><span class="sub">Success means different things</span></div>
+ <div class="card hero"><h2>Work hard. Live well.</h2><p>For now, keep your personal and business money separate. Future updates will add homes, cars, relationships, holidays and investments.</p><div class="money" id="lifeCash">£500</div><div class="sub" style="color:#d1ddd3">Personal cash</div></div>
+ <div class="card"><h3 style="margin-top:0">Your current lifestyle</h3><div class="rowline"><span>Home</span><strong>Rented room</strong></div><div class="rowline"><span>Vehicle</span><strong>Used work van</strong></div><div class="rowline"><span>Relationship</span><strong>Single</strong></div><span class="pill gold">Lifestyle progression coming later</span></div>
+</section>
+</main>
+<nav class="nav"><div class="navinner">
+<button class="active" data-screen="home" onclick="show('home')"><b>⌂</b>Home</button>
+<button data-screen="diary" onclick="show('diary')"><b>▦</b>Diary</button>
+<button data-screen="jobs" onclick="show('jobs')"><b>⚒</b>Jobs</button>
+<button data-screen="business" onclick="show('business')"><b>▤</b>Business</button>
+<button data-screen="finances" onclick="show('finances')"><b>£</b>Money</button>
+</div></nav>
+<footer>GROUND UP · Prototype build 0.1 · Your progress is saved on this device</footer>
+</div>
+<script>
+const initial = {
+ day:1, week:1, cash:2500, personal:500, rep:10, xp:0, completed:0,
+ active:[], transactions:[{label:"Starting business funds",amount:2500,kind:"in"}],
+ offers:[
+ {id:1,title:"Replace a leaking kitchen tap",type:"Plumbing",days:1,quote:180,materials:35,labour:0,desc:"A homeowner needs a straightforward tap replacement. Access is easy and the existing isolation valves look serviceable.",level:"Beginner"},
+ {id:2,title:"Repair a section of garden fence",type:"General repairs",days:1,quote:240,materials:75,labour:0,desc:"Replace three damaged fence panels and posts. The customer wants it done this week.",level:"Beginner"},
+ {id:3,title:"Fit a new bathroom suite",type:"Bathroom",days:3,quote:1850,materials:620,labour:0,desc:"Remove an old suite and install a new bath, basin and toilet. Plumbing connections need checking before you commit.",level:"Intermediate"}
+ ]
+};
+let state;
+try{state=JSON.parse(localStorage.getItem("groundUpSave"))||structuredClone(initial)}catch(e){state=JSON.parse(JSON.stringify(initial))}
+let selected={};
+const fmt=n=>"£"+Math.round(n).toLocaleString("en-GB");
+const dayNames=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+function save(){localStorage.setItem("groundUpSave",JSON.stringify(state));render()}
+function dayName(){return dayNames[(state.day-1)%7]}
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.screen===id));render()}
+function log(label,amount,kind){state.transactions.unshift({label,amount,kind});state.transactions=state.transactions.slice(0,12)}
+function render(){
+ document.getElementById("daytag").textContent=dayName().slice(0,3).toUpperCase()+" · WEEK "+state.week;
+ document.getElementById("heroCash").textContent=fmt(state.cash);
+ document.getElementById("repVal").textContent=state.rep;document.getElementById("xpVal").textContent=state.xp+" XP";
+ document.getElementById("jobsVal").textContent=state.completed;document.getElementById("personalVal").textContent=fmt(state.personal);
+ document.getElementById("dateLabel").textContent=dayName()+", Week "+state.week;
+ document.getElementById("finCash").textContent=fmt(state.cash);document.getElementById("finPersonal").textContent=fmt(state.personal);document.getElementById("lifeCash").textContent=fmt(state.personal);
+ document.getElementById("bizRep").textContent=state.rep+" / 100";document.getElementById("bizXP").textContent=state.xp+" XP";document.getElementById("bizJobs").textContent=state.completed;document.getElementById("repBar").style.width=Math.min(100,state.rep)+"%";
+ document.getElementById("milestone").textContent=state.rep<25?"Reach 25 reputation":state.rep<50?"Reach 50 reputation":state.rep<75?"Reach 75 reputation":"Build your construction company";
+ let todo=state.active.length?`<strong>${state.active.length} active job${state.active.length>1?"s":""}</strong><p class="muted" style="font-size:12px;margin:6px 0">You have work in progress. Open Jobs to make decisions and complete it.</p>`:`<strong>No jobs booked today</strong><p class="muted" style="font-size:12px;margin:6px 0">Find a local job, prepare your quote and get the business moving.</p>`;
+ document.getElementById("todayCard").innerHTML=todo+`<div class="actions"><button class="btn small" onclick="show('${state.active.length?'jobs':'jobs'}')">${state.active.length?'Manage work':'Browse jobs'}</button></div>`;
+ document.getElementById("weekDiary").innerHTML=Array.from({length:5},(_,i)=>{let d=((state.day-1+i)%7),label=dayNames[d],jobs=state.active.filter(j=>j.startDay<=state.day+i&&j.endDay>=state.day+i);return `<div class="rowline"><span><strong>${label}</strong><br><small class="muted">${i===0?'Today':i===1?'Tomorrow':'Upcoming'}</small></span><span style="text-align:right">${jobs.length?jobs.map(j=>j.title).join(", "):'<span class="muted">No bookings</span>'}</span></div>`}).join("");
+ document.getElementById("jobList").innerHTML=state.offers.length?state.offers.map(j=>`<div class="card"><div class="job"><div><h3>${j.title}</h3><p>${j.desc}</p></div><span class="pill">${j.level}</span></div><div class="rowline"><span class="muted">${j.type} · ${j.days} day${j.days>1?'s':''}</span><strong>${fmt(j.quote)}</strong></div><button class="btn small" onclick="startJob(${j.id})">Review &amp; quote</button></div>`).join(""):'<div class="card empty">No new enquiries at the moment. Finish your current work and new opportunities will arrive.</div>';
+ document.getElementById("activeJobs").innerHTML=state.active.length?state.active.map(j=>`<div class="card"><div class="job"><div><h3>${j.title}</h3><p>${j.stageText||"Ready to complete"}</p></div><span class="pill gold">In progress</span></div><div class="rowline"><span>Agreed price</span><strong>${fmt(j.quote)}</strong></div><button class="btn small" onclick="workJob(${j.id})">Continue job</button></div>`).join(""):'<div class="card empty">No active jobs yet. Your next customer is waiting.</div>';
+ document.getElementById("transactions").innerHTML=state.transactions.map(t=>`<div class="rowline"><span>${t.label}</span><strong class="${t.kind==='in'?'positive':'negative'}">${t.kind==='in'?'+':'−'}${fmt(t.amount)}</strong></div>`).join("");
+}
+function startJob(id){
+ const j=state.offers.find(x=>x.id===id);if(!j)return;
+ let html=`<div class="card"><button class="btn secondary small" onclick="render()">← Back</button><h2 style="font-size:20px">${j.title}</h2><p class="muted" style="font-size:13px">${j.desc}</p><div class="rowline"><span>Customer budget / proposed price</span><strong>${fmt(j.quote)}</strong></div><h3>Decision 1 · How will you price it?</h3><button class="choice" onclick="pick('price','value')"><strong>Competitive quote · ${fmt(j.quote)}</strong><small>Good chance of winning the work. Normal profit.</small></button><button class="choice" onclick="pick('price','high')"><strong>Higher quote · ${fmt(Math.round(j.quote*1.15))}</strong><small>More profit if accepted, but a greater chance the customer declines.</small></button><h3>Decision 2 · Materials</h3><button class="choice" onclick="pick('materials','quality')"><strong>Reliable quality materials · ${fmt(j.materials)}</strong><small>Dependable choice. Lower risk of callbacks.</small></button><button class="choice" onclick="pick('materials','cheap')"><strong>Cheaper materials · ${fmt(Math.round(j.materials*.75))}</strong><small>Save money now, but quality and reputation may suffer.</small></button><h3>Decision 3 · Preparation</h3><button class="choice" onclick="pick('prep','check')"><strong>Inspect and measure properly</strong><small>Spend time checking access, existing services and measurements. Reduce the chance of surprises.</small></button><button class="choice" onclick="pick('prep','rush')"><strong>Get straight into it</strong><small>Save time, but hidden problems may catch you out.</small></button><div class="actions"><button class="btn" onclick="acceptJob(${id})">Submit quote &amp; book job</button></div></div>`;
+ document.getElementById("jobList").innerHTML=html;
+}
+function pick(k,v){selected[k]=v;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));event.currentTarget.classList.add("selected")}
+function acceptJob(id){
+ const offer=state.offers.find(x=>x.id===id);if(!offer)return;
+ if(!selected.price||!selected.materials||!selected.prep){alert("Make all three decisions before submitting your quote.");return}
+ let quote=selected.price==="high"?Math.round(offer.quote*1.15):offer.quote;
+ if(selected.price==="high"&&Math.random()>.62){alert("The customer chose another quote. No money lost, but the enquiry is gone.");state.offers=state.offers.filter(x=>x.id!==id);selected={};save();return}
+ let materials=selected.materials==="cheap"?Math.round(offer.materials*.75):offer.materials;
+ if(state.cash<materials){alert("You don't have enough business cash to buy these materials yet.");return}
+ state.cash-=materials;log("Materials: "+offer.title,materials,"out");
+ let risk=selected.prep==="check"?0:selected.materials==="cheap"?2:1;
+ state.active.push({...offer,quote,materials, risk, startDay:state.day,endDay:state.day+offer.days-1,stageText:"Materials purchased. Work ready to begin.",choices:{...selected}});
+ state.offers=state.offers.filter(x=>x.id!==id);selected={};save();
+}
+function workJob(id){
+ const j=state.active.find(x=>x.id===id);if(!j)return;
+ let issue=j.risk>0?`<div class="notice">You uncover an unexpected issue on site. ${j.risk>1?'The cheaper materials have also made the job more difficult.':'Because you skipped the full preparation check, there is extra work to resolve.'}</div>`:'<div class="notice">The preparation was thorough. The work is going to plan.</div>';
+ document.getElementById("activeJobs").innerHTML=`<div class="card"><h2 style="font-size:20px">${j.title}</h2>${issue}<h3>Final stage · Complete the work</h3><button class="choice" onclick="finishJob(${id},'careful')"><strong>Take the time to finish and inspect properly</strong><small>Protect quality and reputation. Uses the planned time.</small></button><button class="choice" onclick="finishJob(${id},'rush')"><strong>Rush to finish and move on</strong><small>Get paid sooner, but risk a defect or unhappy customer.</small></button></div>`;
+}
+function finishJob(id,method){
+ const idx=state.active.findIndex(x=>x.id===id);if(idx<0)return;const j=state.active[idx];
+ let profit=j.quote-j.materials,rep=method==="careful"?5:1;
+ if(j.risk>0&&method==="rush"){profit-=Math.round(j.quote*.12);rep-=3}
+ if(j.choices.materials==="cheap"&&method==="careful")rep-=1;
+ state.cash+=j.quote;state.rep=Math.max(0,Math.min(100,state.rep+rep));state.xp+=j.days*10+(j.level==="Intermediate"?15:0);state.completed++;
+ log("Payment: "+j.title,j.quote,"in");
+ if(profit<0)log("Unexpected cost: "+j.title,Math.abs(profit),"out");
+ state.active.splice(idx,1);
+ alert(`Job completed. Payment received: ${fmt(j.quote)}. Estimated job profit: ${fmt(profit)}. Reputation ${rep>=0?'+':''}${rep}.`);
+ save();
+}
+function nextDay(){
+ state.day++;if((state.day-1)%7===0)state.week++;
+ // A small recurring overhead keeps cash management meaningful.
+ if((state.day-1)%7===0){state.cash-=45;log("Weekly van, insurance & overheads",45,"out")}
+ // Replenish enquiries when the board is empty.
+ if(state.offers.length===0&&state.active.length===0){let id=Math.max(0,...state.offers.map(x=>x.id))+1;state.offers.push({id:Date.now(),title:"Small property maintenance visit",type:"General repairs",days:1,quote:160+Math.round(state.rep*2),materials:25,labour:0,desc:"A local landlord needs a few small maintenance jobs completed during one visit.",level:"Beginner"})}
+ save();show("home");
+}
+function ownerDraw(){
+ const amount=Math.floor(Number(document.getElementById("drawAmount").value));
+ if(!amount||amount<1||amount>state.cash){alert("Enter an amount between £1 and your available business cash.");return}
+ state.cash-=amount;state.personal+=amount;log("Owner's draw",amount,"out");save();
+}
+function resetGame(){if(confirm("Start a completely new game? This will erase the saved progress on this device.")){localStorage.removeItem("groundUpSave");state=JSON.parse(JSON.stringify(initial));selected={};save();show("home")}}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

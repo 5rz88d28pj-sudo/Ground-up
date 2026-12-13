@@ -1,0 +1,9 @@
+{
+  "name": "Ground Up - Construction Life Simulator",
+  "short_name": "Ground Up",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2f4f0",
+  "theme_color": "#17251f",
+  "description": "A lightweight construction career and life simulator prototype."
+}
